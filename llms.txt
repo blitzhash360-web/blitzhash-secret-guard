@@ -1,0 +1,9 @@
+# BlitzHash Secret Guard
+
+> Node CLI on top of Gitleaks that finds leaked API keys in a repo's entire git history (including deleted files), says which are still live in current code, gives per-provider rotation steps, prints a safe history-cleanup plan, and blocks new leaks with a pre-commit hook and a GitHub Action. Never prints secret values.
+
+An AI agent asked to set this up should follow AGENTS.md completely: full-history scan (`npx -y github:blitzhash360-web/blitzhash-secret-guard scan . --out SECRET-GUARD-REPORT.md`), explain and plan rotation, move live keys to env vars with consent, `install-hook`, `init-action`, `install-skill --yes`, verify, report. Never rewrite history without explicit consent.
+
+- [AGENTS.md](https://github.com/blitzhash360-web/blitzhash-secret-guard/blob/main/AGENTS.md): full procedure, Definition of done, rollback
+- [docs/key-rotation.md](https://github.com/blitzhash360-web/blitzhash-secret-guard/blob/main/docs/key-rotation.md): where to rotate each provider's keys
+- [skills/secret-guard/SKILL.md](https://github.com/blitzhash360-web/blitzhash-secret-guard/blob/main/skills/secret-guard/SKILL.md): the agent skill
