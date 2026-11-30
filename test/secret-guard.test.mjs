@@ -136,3 +136,22 @@ test('init-action writes a full-history workflow', () => {
   assert.throws(() => initAction(d), /already exists/);
   rmSync(d, { recursive: true, force: true });
 });
+
+test('install-skill: dry run writes nothing, --yes writes, existing files kept without --force', async () => {
+  const { installSkill } = await import('../src/skill.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'sg-skill-'));
+  const dry = spawnSync(process.execPath, [CLI, 'install-skill', d], { encoding: 'utf8' });
+  assert.equal(dry.status, 0);
+  assert.match(dry.stdout, /Dry run/);
+  assert.equal(existsSync(join(d, '.claude/skills/secret-guard/SKILL.md')), false);
+  const wet = spawnSync(process.execPath, [CLI, 'install-skill', d, '--yes', '--target', 'claude,agents'], { encoding: 'utf8' });
+  assert.equal(wet.status, 0);
+  assert.ok(existsSync(join(d, '.claude/skills/secret-guard/SKILL.md')));
+  assert.ok(existsSync(join(d, '.agents/skills/secret-guard/SKILL.md')));
+  assert.equal(existsSync(join(d, '.cursor/skills/secret-guard/SKILL.md')), false);
+  writeFileSync(join(d, '.claude/skills/secret-guard/SKILL.md'), 'mine');
+  const again = installSkill(d, { targets: 'claude', yes: true });
+  assert.equal(again[0].written, false);
+  assert.equal(readFileSync(join(d, '.claude/skills/secret-guard/SKILL.md'), 'utf8'), 'mine');
+  rmSync(d, { recursive: true, force: true });
+});

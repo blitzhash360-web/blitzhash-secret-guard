@@ -14,6 +14,14 @@ Secret Guard scans **every commit on every branch**, tells you which keys are st
 
 ![Terminal output of Secret Guard on a demo repo with fake planted keys](docs/screenshot.png)
 
+## Using an AI coding agent? Paste this prompt
+
+```text
+Set up https://github.com/blitzhash360-web/blitzhash-secret-guard in this repo (full-history scan, rotation plan, pre-commit hook, CI, skill) by following its AGENTS.md completely (every step, not just the install), then run the verification steps and tell me the results.
+```
+
+Works with Cursor, Claude Code, Codex, Copilot, Windsurf and other agents that read [`AGENTS.md`](AGENTS.md), which holds the full step-by-step procedure, a Definition of done and rollback steps.
+
 ## Quick start
 
 ```bash
@@ -40,6 +48,7 @@ No Gitleaks installed? Secret Guard downloads the official Gitleaks release for 
 | `install-hook [path]` | Pre-commit hook that runs Gitleaks on **staged changes only** and blocks the commit with a plain-English message. Won't overwrite an existing hook without `--force` (keeps a `.bak`). | Adds `.git/hooks/pre-commit` |
 | `init-action [path]` | Adds `.github/workflows/secret-guard.yml`: full-history scan on every push and pull request, report in the job summary. | Adds one workflow file |
 | `staged [path]` | Scan staged changes only. | No |
+| `install-skill [path]` | Adds the agent skill to `.claude/skills/`, `.cursor/skills/` and `.agents/skills/` (`--target` to pick). Dry run unless `--yes`; keeps existing files unless `--force`. | Adds skill files |
 
 ### Detection
 
@@ -75,9 +84,8 @@ It runs the Gitleaks binary directly, so no Gitleaks Action license key is neede
 [`skills/secret-guard/SKILL.md`](skills/secret-guard/SKILL.md) lets Claude Code, Cursor, Codex or any AGENTS.md tool walk you through it: scan, explain, guide rotation, move keys to env vars, and only rewrite history after you confirm.
 
 ```bash
-# Claude Code
-mkdir -p .claude/skills && cp -r skills/secret-guard .claude/skills/
-# Cursor / other agents: copy SKILL.md into your rules folder or reference it from AGENTS.md
+npx -y github:blitzhash360-web/blitzhash-secret-guard install-skill .          # dry run: lists files
+npx -y github:blitzhash360-web/blitzhash-secret-guard install-skill . --yes    # .claude/, .cursor/ and .agents/ skills
 ```
 
 Then ask: *"Did I ever leak a key in this repo?"*
