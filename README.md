@@ -103,7 +103,7 @@ Secret Guard finds and stops leaked keys. It doesn't:
 - Audit the rest of an AI-built app: Supabase tables without RLS, unsigned Stripe webhooks, API routes with no auth check, missing rate limits. For that, try [blitzhash-security-review](https://github.com/blitzhash360-web/blitzhash-security-review).
 - Plan a **history rewrite across a team** with open PRs, forks, mirrors and deploy pipelines without breaking anything.
 
-That's the part a senior team does. **BlitzHash offers a free assessment: https://blitzhash.com**
+That's the part a senior team does. **BlitzHash offers a 15-minute launch review: https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-secret-guard**
 
 ## Credits
 
