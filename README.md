@@ -119,4 +119,4 @@ MIT for BlitzHash code. Gitleaks and git-filter-repo keep their own MIT licenses
 
 ---
 
-**Built by BlitzHash: need a senior team to check or scale your AI-built app? Free assessment at https://blitzhash.com**
+Want a person to read your results? 15-minute launch review: [blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-secret-guard](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-secret-guard)
